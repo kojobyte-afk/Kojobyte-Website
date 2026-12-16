@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* KOJOBYTE brand tokens — ROADMAP.md section 2 */
+@theme {
+  --color-primary: #0a0195;
+  --color-primary-hover: #08017a;
+  --color-accent: #a10e4d;
+  --color-navy: #05014a;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #141433;
+  --color-muted: #3a3f5c;
+  --color-border: #e4e7ef;
+  /* Light text tone for navy / primary backgrounds (≥ 4.5:1 on navy) */
+  --color-on-dark-muted: #c7c9e8;
+  /* Neutral tint for media placeholders (preview only) */
+  --color-placeholder: #e9ebf5;
+
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Keeps the off-canvas mobile menu from widening the page. */
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+}
