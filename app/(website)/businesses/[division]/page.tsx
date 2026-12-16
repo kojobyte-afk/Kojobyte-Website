@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { getDivision, getDivisions } from "@/lib/data/divisions";
 import { getProduct, getProductsByDivision } from "@/lib/data/products";
@@ -14,6 +15,8 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Reveal } from "@/components/ui/reveal";
 import { showMediaPlaceholders } from "@/lib/data/media";
+import { getSiteSettings } from "@/lib/data/settings";
+import { breadcrumbJsonLd, jsonLd } from "@/lib/seo/structured-data";
 
 // Whole page depends on the slug; each URL is prerendered and prefetched on its own.
 export const instant = false;
@@ -26,11 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/businesses/[divis
   const { division: slug } = await params;
   const division = await getDivision(slug);
   if (!division) return {};
-  return {
-    title: division.name,
-    description: division.description,
-    alternates: { canonical: `/businesses/${division.slug}` },
-  };
+  return pageMetadata({ title: division.name, description: division.description, path: `/businesses/${division.slug}` });
 }
 
 export default async function DivisionPage({ params }: PageProps<"/businesses/[division]">) {
@@ -43,9 +42,16 @@ export default async function DivisionPage({ params }: PageProps<"/businesses/[d
   const nexus = isBusinessTech ? await getProduct("kojobyte-nexus") : undefined;
   const ride = division.slug === "mobility" ? await getProduct("kojobyte-ride") : undefined;
   const showImage = Boolean(division.image) || showMediaPlaceholders;
+  const siteSettings = await getSiteSettings();
+  const breadcrumbs = breadcrumbJsonLd(siteSettings, [
+    { name: "Home", path: "/" },
+    { name: "Our Businesses", path: "/businesses" },
+    { name: division.name, path: `/businesses/${division.slug}` },
+  ]);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbs) }} />
       <PageHero
         eyebrow={`Division ${division.number}`}
         title={division.name}

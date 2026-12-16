@@ -4,7 +4,9 @@ Official corporate website for KOJOBYTE Technologies. The full specification is 
 
 ## Stack
 
-Next.js 16 (App Router, TypeScript, Cache Components) · Tailwind CSS 4 · Framer Motion · Zod · Supabase (PostgreSQL, Auth, Storage).
+Next.js 16 (App Router, TypeScript, Cache Components) · Tailwind CSS 4 · Zod · Supabase (PostgreSQL, Auth, Storage).
+
+Going live: see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Getting started
 
@@ -77,7 +79,8 @@ lib/admin/       audit logging, action results, media helpers
 supabase/        config, migrations/, seed.sql, templates/ (auth emails)
 scripts/         verify-rls.mjs, create-super-admin.mjs
 lib/validation/  Zod schemas
-lib/seo/         structured data
+lib/seo/         page metadata, share images, structured data
+assets/fonts/    optional brand fonts for share images
 ```
 
 ## Status
@@ -91,7 +94,7 @@ lib/seo/         structured data
 | 5. Contact form | Done |
 | 6. Supabase backend | Done |
 | 7. Admin dashboard | Done |
-| 8. SEO, testing and launch | Partly (sitemap, robots, structured data, basic security headers) |
+| 8. SEO, testing and launch | Code done (metadata, share images, structured data, CSP/HSTS, www redirect, Lighthouse). Launch steps in DEPLOYMENT.md |
 | 9. News and Careers | After launch |
 
 ## Admin roles

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/data/settings";
 import { PageHero } from "@/components/sections/page-hero";
@@ -6,11 +7,13 @@ import { Prose } from "@/components/sections/prose";
 import { RichText } from "@/components/sections/rich-text";
 import { Section } from "@/components/ui/section";
 
-export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "Terms for using the KOJOBYTE Technologies website, kojobyte.com.",
-  alternates: { canonical: "/terms" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Terms & Conditions",
+    description: "Terms for using the KOJOBYTE Technologies website, kojobyte.com.",
+    path: "/terms",
+  });
+}
 
 /*
  * Text comes from Settings > Legal pages in the admin; the draft below shows until it is filled in.

@@ -53,3 +53,23 @@
     outline-color: #ffffff;
   }
 }
+
+/* Scroll reveal (components/ui/reveal.tsx): subtle fade-and-rise. */
+[data-reveal] {
+  transition:
+    opacity 0.5s ease-out var(--reveal-delay, 0s),
+    transform 0.5s ease-out var(--reveal-delay, 0s);
+}
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+  }
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}

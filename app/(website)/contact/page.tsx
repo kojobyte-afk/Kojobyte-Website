@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { enquiryCategories } from "@/lib/data/company";
 import { getSiteSettings } from "@/lib/data/settings";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -6,12 +7,13 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
-  description:
-    "Contact KOJOBYTE Technologies in Accra, Ghana for general enquiries, business partnerships, education, mobility and business technology.",
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Contact Us",
+    description: "Contact KOJOBYTE Technologies in Accra, Ghana for general enquiries, business partnerships, education, mobility and business technology.",
+    path: "/contact",
+  });
+}
 
 export default async function ContactPage() {
   const siteSettings = await getSiteSettings();

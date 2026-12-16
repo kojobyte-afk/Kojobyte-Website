@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { getDivisions } from "@/lib/data/divisions";
 import { getProducts } from "@/lib/data/products";
 import { DivisionCard } from "@/components/businesses/division-card";
@@ -7,12 +8,13 @@ import { ContactBanner } from "@/components/sections/contact-banner";
 import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Our Businesses",
-  description:
-    "KOJOBYTE Technologies operates three business divisions: Education, Mobility & Transportation, and Business Technology.",
-  alternates: { canonical: "/businesses" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Our Businesses",
+    description: "KOJOBYTE Technologies operates three business divisions: Education, Mobility & Transportation, and Business Technology.",
+    path: "/businesses",
+  });
+}
 
 export default async function BusinessesPage() {
   const [divisions, products] = await Promise.all([getDivisions(), getProducts()]);

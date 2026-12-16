@@ -28,15 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   description: siteSettings.seoDescription,
   applicationName: siteSettings.companyName,
-  openGraph: {
-    type: "website",
-    siteName: siteSettings.companyName,
-    locale: "en_GH",
-    url: "/",
-  },
+  // Pages set their own canonical URL and social tags (lib/seo/metadata.ts).
+  openGraph: { type: "website", siteName: siteSettings.companyName, locale: "en_GH" },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
-  ...(siteSettings.faviconUrl ? { icons: { icon: siteSettings.faviconUrl, apple: siteSettings.faviconUrl } } : {}),
+  // Favicon from Settings when uploaded; otherwise the placeholder mark in public/icons.
+  icons: siteSettings.faviconUrl
+    ? { icon: siteSettings.faviconUrl, apple: siteSettings.faviconUrl }
+    : { icon: { url: "/icons/kojobyte-mark.svg", type: "image/svg+xml" } },
   };
 }
 

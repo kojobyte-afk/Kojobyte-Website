@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { divisionHref } from "@/lib/data/divisions";
 import { getSiteSettings } from "@/lib/data/settings";
 import { EARLY_ACCESS_HREF, getProduct, getProducts, getProductsByDivision, productDomain } from "@/lib/data/products";
 import { showMediaPlaceholders } from "@/lib/data/media";
-import { jsonLd, productJsonLd } from "@/lib/seo/structured-data";
+import { breadcrumbJsonLd, jsonLd, productJsonLd } from "@/lib/seo/structured-data";
 import { ProductCard } from "@/components/products/product-card";
 import { ImageSlot } from "@/components/media/image-slot";
 import { VideoSlot } from "@/components/media/video-slot";
@@ -29,11 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return {};
-  return {
-    title: product.name,
-    description: product.shortDescription,
-    alternates: { canonical: `/products/${product.slug}` },
-  };
+  return pageMetadata({ title: product.name, description: product.shortDescription, path: `/products/${product.slug}` });
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
@@ -51,6 +48,18 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(productJsonLd(product, siteSettings)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            breadcrumbJsonLd(siteSettings, [
+              { name: "Home", path: "/" },
+              { name: product.divisionName, path: `/businesses/${product.divisionSlug}` },
+              { name: product.name, path: `/products/${product.slug}` },
+            ]),
+          ),
+        }}
+      />
 
       {/* Light hero so the wine status badge stays on a light background. */}
       <section className="border-b border-border bg-surface">

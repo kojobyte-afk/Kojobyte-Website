@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { coreValues, mission, vision } from "@/lib/data/company";
 import { getSiteSettings } from "@/lib/data/settings";
 import { getDivisions } from "@/lib/data/divisions";
@@ -13,11 +14,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteSettings = await getSiteSettings();
-  return {
-    title: "About KOJOBYTE",
-    description: siteSettings.companyDescription,
-    alternates: { canonical: "/about" },
-  };
+  return pageMetadata({ title: "About KOJOBYTE", description: siteSettings.companyDescription, path: "/about" });
 }
 
 const approach = [

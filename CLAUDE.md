@@ -24,4 +24,7 @@
 - Admin: every page calls `requireAdminPage(area)` and every server action `requireAdminAction(area)` (`lib/auth/admin.ts`); writes use the admin's session client (`lib/supabase/server.ts`) so RLS applies. Log changes with `logAudit`; after content changes call `updateTag(CONTENT_TAG)`, otherwise `refresh()`. Admin pages export `instant = false`.
 - Next.js 16 uses `proxy.ts` (not `middleware.ts`). Settings `privacy_policy`/`terms` are plain text (empty = draft shown); `logo`/`favicon` hold `{ media_id }`.
 - News and Careers links also need published content (`PUBLISHED_NEWS_COUNT` / `OPEN_VACANCY_COUNT` in `lib/data/navigation.ts`, wired up in Phase 9).
+- SEO: every public page builds its metadata with `pageMetadata()` (`lib/seo/metadata.ts`); share images come from `opengraph-image.tsx` files (`lib/seo/og-image.tsx`).
+- Security headers (CSP without nonces — PPR cannot use nonces — HSTS, frame denial) and the www redirect live in `next.config.ts`. New third-party embeds or hosts must be added to the CSP.
+- Animation: `components/ui/reveal.tsx` (CSS + one IntersectionObserver). Framer Motion was removed for performance; heroes and above-the-fold content are never animated.
 

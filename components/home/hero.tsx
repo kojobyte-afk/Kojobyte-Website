@@ -3,7 +3,6 @@ import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { ImageSlot } from "@/components/media/image-slot";
 import { VideoSlot } from "@/components/media/video-slot";
-import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils/cn";
 
 export async function Hero() {
@@ -24,7 +23,8 @@ export async function Hero() {
           hasVisuals && "lg:grid-cols-[1.05fr_1fr] lg:items-center",
         )}
       >
-        <Reveal>
+        {/* Above the fold: no fade, so the heading paints immediately (LCP). */}
+        <div>
           <p className="text-xs font-semibold tracking-[0.2em] text-on-dark-muted uppercase">
             KOJOBYTE Technologies · Accra, Ghana
           </p>
@@ -49,10 +49,10 @@ export async function Hero() {
               Discover KOJOBYTE
             </ButtonLink>
           </div>
-        </Reveal>
+        </div>
 
         {hasVisuals ? (
-          <Reveal delay={0.1} className="space-y-3">
+          <div className="space-y-3">
             <VideoSlot
               media={heroVideo}
               slot="hero_video · showreel"
@@ -64,7 +64,7 @@ export async function Hero() {
                 <ImageSlot key={p.slot} media={p.media} slot={p.slot} ratio="4 / 3" sizes="(min-width: 1024px) 15vw, 33vw" />
               ))}
             </div>
-          </Reveal>
+          </div>
         ) : null}
       </Container>
     </section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { focusAreas } from "@/lib/data/company";
 import { PageHero } from "@/components/sections/page-hero";
 import { ContactBanner } from "@/components/sections/contact-banner";
@@ -6,12 +7,13 @@ import { Section } from "@/components/ui/section";
 import { TextLink } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Innovation & Technology",
-  description:
-    "The six technology focus areas behind KOJOBYTE's products: software development, artificial intelligence, digital platforms, education technology, business automation and technology-enabled services.",
-  alternates: { canonical: "/innovation" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Innovation & Technology",
+    description: "The six technology focus areas behind KOJOBYTE's products: software development, artificial intelligence, digital platforms, education technology, business automation and technology-enabled services.",
+    path: "/innovation",
+  });
+}
 
 export default function InnovationPage() {
   return (

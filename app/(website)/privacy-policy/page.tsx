@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import Link from "next/link";
 import { getSiteSettings } from "@/lib/data/settings";
 import { PageHero } from "@/components/sections/page-hero";
@@ -6,11 +7,13 @@ import { Prose } from "@/components/sections/prose";
 import { RichText } from "@/components/sections/rich-text";
 import { Section } from "@/components/ui/section";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How KOJOBYTE Technologies collects, uses and protects personal information submitted through kojobyte.com.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: "Privacy Policy",
+    description: "How KOJOBYTE Technologies collects, uses and protects personal information submitted through kojobyte.com.",
+    path: "/privacy-policy",
+  });
+}
 
 /*
  * Text comes from Settings > Legal pages in the admin; the draft below shows until it is filled in.
