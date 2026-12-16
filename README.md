@@ -27,9 +27,9 @@ Reset the local database (re-runs every migration and the seed): `npx supabase d
 **Hosted Supabase project:**
 
 ```bash
+npx supabase login
 npx supabase link --project-ref <your-project-ref>
-npx supabase db push          # applies supabase/migrations
-psql "<connection string>" -f supabase/seed.sql   # once, to load the 3 divisions and 6 products
+npx supabase db push --remote --include-seed   # migrations + seed (run the seed only once)
 ```
 
 Then set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` and `IP_HASH_SALT` in `.env.local` (and in Vercel for production).

@@ -7,13 +7,13 @@ Everything in the code is ready. These steps need the company's own accounts (Ve
 1. Create a project at supabase.com (region close to Ghana, e.g. `eu-west`), with a strong database password kept in a password manager.
 2. Link and apply the schema, then load the content once:
    ```bash
+   npx supabase login
    npx supabase link --project-ref <project-ref>
-   npx supabase db push
-   psql "<connection string>" -f supabase/seed.sql
+   npx supabase db push --remote --include-seed   # schema + the 3 divisions and 6 products
    ```
 3. **Authentication → URL Configuration**: Site URL `https://kojobyte.com`; redirect URL `https://kojobyte.com/admin/auth/confirm`.
 4. **Authentication → Providers → Email**: turn off "Allow new users to sign up"; minimum password length 12.
-5. **Authentication → Email Templates**: paste `supabase/templates/invite.html` into "Invite user" and `supabase/templates/recovery.html` into "Reset password" (subject: "You have been invited to the KOJOBYTE admin" / "Reset your KOJOBYTE admin password").
+5. **Authentication → Email Templates** (on the free plan these unlock once custom SMTP from step 6 is connected; do both before inviting any admin, because the default links are not accepted by `/admin/auth/confirm`): paste `supabase/templates/invite.html` into "Invite user" and `supabase/templates/recovery.html` into "Reset password" (subject: "You have been invited to the KOJOBYTE admin" / "Reset your KOJOBYTE admin password").
 6. **Authentication → SMTP**: connect a real email sender (the built-in one is for testing and heavily rate-limited).
 7. From **Project Settings → API** copy the URL, `anon` key and `service_role` key.
 
