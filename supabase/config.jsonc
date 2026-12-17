@@ -292,6 +292,10 @@
         "recovery": {
           "subject": "Reset your KOJOBYTE admin password",
           "content_path": "./supabase/templates/recovery.html"
+        },
+        "email_change": {
+          "subject": "Confirm your new KOJOBYTE admin email",
+          "content_path": "./supabase/templates/email_change.html"
         }
       },
 

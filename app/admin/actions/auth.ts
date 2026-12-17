@@ -1,10 +1,10 @@
 "use server";
 
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createSessionClient } from "@/lib/supabase/server";
 import { getCurrentAdmin } from "@/lib/auth/admin";
+import { siteOrigin } from "@/lib/auth/origin";
 import { logAudit } from "@/lib/admin/audit";
 import { fail, ok, zodFail, type ActionResult } from "@/lib/admin/result";
 
@@ -44,13 +44,6 @@ export async function signOut(): Promise<void> {
   const supabase = await createSessionClient();
   await supabase.auth.signOut();
   redirect("/admin/login");
-}
-
-async function siteOrigin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
 }
 
 export async function requestPasswordReset(formData: FormData): Promise<ActionResult> {

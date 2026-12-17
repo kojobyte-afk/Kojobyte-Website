@@ -13,7 +13,7 @@ Everything in the code is ready. These steps need the company's own accounts (Ve
    ```
 3. **Authentication → URL Configuration**: Site URL `https://kojobyte.com`; redirect URL `https://kojobyte.com/admin/auth/confirm`.
 4. **Authentication → Providers → Email**: turn off "Allow new users to sign up"; minimum password length 12.
-5. **Authentication → Email Templates** (on the free plan these unlock once custom SMTP from step 6 is connected; do both before inviting any admin, because the default links are not accepted by `/admin/auth/confirm`): paste `supabase/templates/invite.html` into "Invite user" and `supabase/templates/recovery.html` into "Reset password" (subject: "You have been invited to the KOJOBYTE admin" / "Reset your KOJOBYTE admin password").
+5. **Authentication → Email Templates** (on the free plan these unlock once custom SMTP from step 6 is connected; do both before inviting any admin, because the default links are not accepted by `/admin/auth/confirm`): paste `supabase/templates/invite.html` into "Invite user", `supabase/templates/recovery.html` into "Reset password" and `supabase/templates/email_change.html` into "Change email address" (subjects: "You have been invited to the KOJOBYTE admin" / "Reset your KOJOBYTE admin password" / "Confirm your new KOJOBYTE admin email").
 6. **Authentication → SMTP**: connect a real email sender (the built-in one is for testing and heavily rate-limited).
 7. From **Project Settings → API** copy the URL, `anon` key and `service_role` key.
 

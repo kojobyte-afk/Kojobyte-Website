@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { siteOrigin } from "@/lib/auth/origin";
 import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 import { CONTENT_TAG } from "@/lib/content/queries";
@@ -131,13 +131,6 @@ export async function saveSettings(formData: FormData): Promise<ActionResult> {
 // Users (Super Admin only)
 // ---------------------------------------------------------------------------
 
-async function origin(): Promise<string> {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
-  const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
-  return `${proto}://${host}`;
-}
-
 const inviteSchema = z.object({
   email: z.email("Enter a valid email address.").trim().toLowerCase(),
   full_name: z.string().trim().min(2, "Add the person's name.").max(120),
@@ -156,7 +149,7 @@ export async function inviteAdmin(formData: FormData): Promise<ActionResult> {
 
     const service = createServiceClient();
     const { data, error } = await service.auth.admin.inviteUserByEmail(email, {
-      redirectTo: `${await origin()}/admin/auth/confirm`,
+      redirectTo: `${await siteOrigin()}/admin/auth/confirm`,
       data: { full_name },
     });
     if (error || !data.user) {

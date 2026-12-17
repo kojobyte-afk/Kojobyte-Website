@@ -20,6 +20,7 @@ export async function AdminShell({ children }: { children: React.ReactNode }) {
   if (canAccess(admin.role, "users")) {
     items.push({ href: "/admin/users", label: "Users" }, { href: "/admin/audit", label: "Audit log" });
   }
+  items.push({ href: "/admin/account", label: "My account" });
 
   return (
     <div className="flex min-h-screen flex-1 flex-col lg:flex-row">
