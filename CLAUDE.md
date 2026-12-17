@@ -28,3 +28,4 @@
 - Security headers (CSP without nonces — PPR cannot use nonces — HSTS, frame denial) and the www redirect live in `next.config.ts`. New third-party embeds or hosts must be added to the CSP.
 - Animation: `components/ui/reveal.tsx` (CSS + one IntersectionObserver). Framer Motion was removed for performance; heroes and above-the-fold content are never animated.
 
+- Hosted Supabase gives API roles no default table privileges: every new table needs explicit `grant`s for anon / authenticated / service_role in its migration (see `20261217090000_explicit_table_grants.sql`).
