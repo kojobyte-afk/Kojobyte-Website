@@ -66,7 +66,7 @@ from (values
   ('education', 'KOJOBYTE Books', 'kojobyte-books',
    'The digital home of our textbooks: access-code activation, protected reader, lesson videos and teacher resources.',
    'KOJOBYTE Books is the digital home of KOJOBYTE textbooks. Learners and teachers activate their books with an access code and read them in a protected reader, alongside lesson videos and teacher resources.',
-   'https://books.kojobyte.com', 'Active', 2),
+   'https://book.kojobyte.com', 'Active', 2),
   ('education', 'KOJOBYTE Play', 'kojobyte-play',
    'Interactive learning games and children''s educational content that make learning engaging.',
    'KOJOBYTE Play brings interactive learning games and children''s educational content together in one place, so that learning feels engaging.',

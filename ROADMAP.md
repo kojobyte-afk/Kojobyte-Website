@@ -63,7 +63,7 @@ KOJOBYTE Technologies is the parent brand with three divisions and six products.
 | Division | Product | Status at launch | Product page | External link |
 |---|---|---|---|---|
 | 01 Education | KOJOBYTE Publications | Active | /products/kojobyte-publications | None (books are presented on the page) |
-| 01 Education | KOJOBYTE Books | Active | /products/kojobyte-books | https://books.kojobyte.com |
+| 01 Education | KOJOBYTE Books | Active | /products/kojobyte-books | https://book.kojobyte.com |
 | 01 Education | KOJOBYTE Play | Active | /products/kojobyte-play | https://play.kojobyte.com |
 | 01 Education | School Management System | Set in admin | /products/school-management-system | Set in admin (empty = no button) |
 | 02 Mobility & Transportation | KOJOBYTE Ride | Active | /products/kojobyte-ride | https://ride.kojobyte.com |
@@ -287,7 +287,7 @@ Work strictly in order. At the end of each phase, run lint, type-check and build
 
 Save these lines as CLAUDE.md in the project root so Claude Code follows them in every session.
 
-# KOJOBYTE Technologies website — standing rules- ROADMAP.md is the source of truth. Read it before each phase.- Work one phase at a time. Finish with lint, type-check and build, report results, then stop and wait for approval.- Never invent facts: no made-up statistics, clients, awards, people, testimonials, URLs, emails or social links. Missing content = hidden section or clearly marked admin placeholder.- Official product links: books.kojobyte.com, play.kojobyte.com, ride.kojobyte.com. All links live in the database, editable in admin.- KOJOBYTE Nexus is Under Development everywhere it appears. Never describe planned features as available.- News and Careers stay hidden until switched on. No CV upload, no application documents stored.- Brand: colours and fonts from ROADMAP.md section 2 only. Wine (#A10E4D) never on navy.- Never expose the Supabase service-role key to the client. Every admin action is checked on the server.- Ask before adding any dependency not listed in ROADMAP.md section 10.- Database changes only through new migration files; never edit an applied migration.- Commit at the end of each phase with a clear message.
+# KOJOBYTE Technologies website — standing rules- ROADMAP.md is the source of truth. Read it before each phase.- Work one phase at a time. Finish with lint, type-check and build, report results, then stop and wait for approval.- Never invent facts: no made-up statistics, clients, awards, people, testimonials, URLs, emails or social links. Missing content = hidden section or clearly marked admin placeholder.- Official product links: book.kojobyte.com, play.kojobyte.com, ride.kojobyte.com. All links live in the database, editable in admin.- KOJOBYTE Nexus is Under Development everywhere it appears. Never describe planned features as available.- News and Careers stay hidden until switched on. No CV upload, no application documents stored.- Brand: colours and fonts from ROADMAP.md section 2 only. Wine (#A10E4D) never on navy.- Never expose the Supabase service-role key to the client. Every admin action is checked on the server.- Ask before adding any dependency not listed in ROADMAP.md section 10.- Database changes only through new migration files; never edit an applied migration.- Commit at the end of each phase with a clear message.
 
 First prompt to paste into Claude Code
 

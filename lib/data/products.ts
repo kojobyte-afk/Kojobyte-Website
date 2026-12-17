@@ -18,7 +18,7 @@ export function productHref(slug: string): string {
   return `/products/${slug}`;
 }
 
-/** Display domain for an external link, e.g. "books.kojobyte.com". */
+/** Display domain for an external link, e.g. "book.kojobyte.com". */
 export function productDomain(product: Product): string | null {
   if (!product.externalUrl) return null;
   try {

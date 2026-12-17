@@ -5,7 +5,7 @@
 - ROADMAP.md is the source of truth. Read it before each phase.
 - Work one phase at a time. Finish with lint, type-check and build, report results, then stop and wait for approval.
 - Never invent facts: no made-up statistics, clients, awards, people, testimonials, URLs, emails or social links. Missing content = hidden section or clearly marked admin placeholder.
-- Official product links: books.kojobyte.com, play.kojobyte.com, ride.kojobyte.com. All links live in the database, editable in admin.
+- Official product links: book.kojobyte.com, play.kojobyte.com, ride.kojobyte.com. All links live in the database, editable in admin.
 - KOJOBYTE Nexus is Under Development everywhere it appears. Never describe planned features as available.
 - News and Careers stay hidden until switched on. No CV upload, no application documents stored.
 - Brand: colours and fonts from ROADMAP.md section 2 only. Wine (#A10E4D) never on navy.
