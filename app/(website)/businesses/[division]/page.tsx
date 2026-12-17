@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/businesses/[divis
   const { division: slug } = await params;
   const division = await getDivision(slug);
   if (!division) return {};
-  return pageMetadata({ title: division.name, description: division.description, path: `/businesses/${division.slug}` });
+  return pageMetadata({ title: division.name, description: division.description, path: `/businesses/${division.slug}`, ownImage: true });
 }
 
 export default async function DivisionPage({ params }: PageProps<"/businesses/[division]">) {

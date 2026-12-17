@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[slug]">
   const { slug } = await params;
   const product = await getProduct(slug);
   if (!product) return {};
-  return pageMetadata({ title: product.name, description: product.shortDescription, path: `/products/${product.slug}` });
+  return pageMetadata({ title: product.name, description: product.shortDescription, path: `/products/${product.slug}`, ownImage: true });
 }
 
 export default async function ProductPage({ params }: PageProps<"/products/[slug]">) {
